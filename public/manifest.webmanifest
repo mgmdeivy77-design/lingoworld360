@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "LingoWorld AI",
+  "short_name": "LingoWorld",
+  "description": "Aprende idiomas conversando en mundos virtuales.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15172b",
+  "theme_color": "#15172b",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
