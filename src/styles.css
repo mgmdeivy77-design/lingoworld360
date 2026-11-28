@@ -23,3 +23,17 @@
 @media(max-width:600px){.ai-mode-launch{align-items:flex-start;flex-direction:column;padding:12px}.ai-mode-launch b{font-size:11px}.ai-chat-panel{padding:12px}.ai-message-list{max-height:53vh;min-height:200px}.ai-message{max-width:96%;padding:10px 11px}.ai-message>p{font-size:12px}.ai-compose{align-items:stretch;flex-direction:column}.ai-compose .primary{align-self:flex-end}.ai-session-actions button{font-size:9px;padding:9px 10px}.ai-session-meta{font-size:9px}}
 
 .ai-next-question{margin-top:9px;border-left:3px solid #8b80df;padding:8px 10px;background:#f7f6ff;border-radius:0 8px 8px 0}.ai-next-question b{font-size:9px;color:#6e63c8}.ai-next-question p{font-size:12px;line-height:1.5;margin:4px 0;color:#394257}.ai-next-question small{font-size:9px;color:#8c92a0}
+
+/* FASE 5.1 · Voz y dictado */
+.ai-voice-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #f0f1f4}
+.voice-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #e5e8ed;background:#fff;border-radius:20px;padding:7px 10px;color:#68736d;font-size:10px;font-weight:700;cursor:pointer}
+.voice-toggle.active{background:#f1efff;border-color:#d9d3fb;color:#665bd0}
+.ai-voice-settings>small{font-size:9px;color:#a06b38}
+.message-speak{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#7167cb;padding:7px 0 0;font-size:10px;font-weight:700;cursor:pointer}
+.ai-voice-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px 0}
+.mic-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d9d4fb;background:#f7f5ff;color:#6359bf;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.mic-button.listening{background:#fff0ef;border-color:#f0b5b0;color:#b64e48;animation:micPulse 1.4s infinite}
+.mic-button:disabled{opacity:.45;cursor:not-allowed}
+.ai-voice-controls>span{font-size:9px;color:#929a95;text-align:right}
+@keyframes micPulse{50%{box-shadow:0 0 0 5px #e87e7020}}
+@media(max-width:600px){.ai-voice-controls{align-items:flex-start;flex-direction:column}.ai-voice-controls>span{text-align:left}.ai-voice-settings{gap:6px}.voice-toggle{font-size:9px;padding:7px 8px}}

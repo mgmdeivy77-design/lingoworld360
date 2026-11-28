@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import AITutor from './AITutor';
 import { ArrowLeft, ArrowRight, Check, Lightbulb, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
 
