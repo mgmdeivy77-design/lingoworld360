@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Lightbulb, MessageCircle, RotateCcw } from 'lucide-react';
+import AITutor from './AITutor';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
 
 type Choice = { text: string; translation: string; correct: boolean; feedback: string };
 type Turn = { speaker: 'Sarah' | 'Tú'; prompt: string; translation: string; choices: Choice[] };
@@ -31,7 +32,8 @@ const turns: Turn[] = [
   ]},
 ];
 
-export default function ConversationPractice({ onComplete, onBack }: { onComplete: (minutes?: number) => void; onBack: () => void }) {
+export default function ConversationPractice({ onComplete, onBack, profile }: { onComplete: (minutes?: number) => void; onBack: () => void; profile: { name: string; nativeLanguage: string; targetLanguage: string; level: string } }) {
+  const [aiMode, setAiMode] = useState(false);
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answers, setAnswers] = useState<boolean[]>([]);
@@ -44,9 +46,12 @@ export default function ConversationPractice({ onComplete, onBack }: { onComplet
   const next = () => { if (step === turns.length - 1) { setFinished(true); onComplete(5); } else { setStep(s => s + 1); setSelected(null); setShowHint(false); } };
   const restart = () => { setStep(0); setSelected(null); setAnswers([]); setShowHint(false); setFinished(false); };
 
+  if (aiMode) return <AITutor profile={profile} onBack={onBack} onComplete={onComplete} />;
+
   return <section className="conversation-page">
     <button className="back-world" onClick={onBack}><ArrowLeft size={16}/> Volver a Coffee Shop</button>
     <div className="conversation-heading"><div><span className="cafe-kicker">LINGOWORLD · CONVERSACIÓN GUIADA</span><h1>☕ Una visita a la cafetería</h1><p>Habla con Sarah y practica cómo pedir tu bebida en inglés.</p></div><span className="cafe-level">NIVEL A1–A2</span></div>
+    <button className="ai-mode-launch" onClick={() => setAiMode(true)}><span><Sparkles size={16}/> Nueva experiencia</span><b>Conversar libremente con Sarah (IA) <ArrowRight size={15}/></b></button>
     {!finished ? <>
       <div className="conversation-progress"><div><span>Situación {step + 1} de {turns.length}</span><b>{Math.round((step / turns.length) * 100)}%</b></div><i><span style={{ width: `${(step / turns.length) * 100}%` }}/></i></div>
       <div className="chat-panel">
@@ -58,7 +63,7 @@ export default function ConversationPractice({ onComplete, onBack }: { onComplet
         {showHint && <div className="hint-box"><Lightbulb size={16}/><span>Consejo: escucha la pregunta y elige una respuesta que encaje con la situación. La cortesía es importante al pedir algo.</span></div>}
         <div className="chat-actions"><button className="hint-button" onClick={() => setShowHint(v => !v)}><Lightbulb size={15}/>{showHint ? 'Ocultar consejo' : 'Necesito una pista'}</button><button className="primary" onClick={next} disabled={selected === null}>{step === turns.length - 1 ? 'Finalizar práctica' : 'Continuar'} <ArrowRight size={16}/></button></div>
       </div>
-      <p className="conversation-note">Práctica guiada con respuestas preparadas. El tutor de IA y la conversación libre llegarán en la siguiente fase.</p>
+      <p className="conversation-note">Práctica guiada con respuestas preparadas. También puedes probar la conversación libre con Sarah, impulsada por IA.</p>
     </> : <div className="completion-card"><div className="completion-icon">🎉</div><span className="cafe-kicker">CONVERSACIÓN COMPLETADA</span><h2>¡Lo hiciste muy bien!</h2><p>Terminaste tu visita a la cafetería. Cada intento te ayuda a comunicarte con más confianza.</p><div className="score-grid"><div><b>{score}/{turns.length}</b><small>Respuestas correctas</small></div><div><b>5 min</b><small>Tiempo de práctica</small></div></div><div className="completion-actions"><button className="secondary" onClick={restart}><RotateCcw size={15}/> Practicar otra vez</button><button className="primary" onClick={onBack}>Volver al escenario <ArrowRight size={16}/></button></div></div>}
   </section>;
 }

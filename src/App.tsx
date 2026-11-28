@@ -40,7 +40,7 @@ export default function App() {
    <div className="brand"><span className="brand-icon"><Globe2/></span><span>LingoWorld <b>AI</b></span><button className="close-menu" onClick={()=>setMenu(false)} aria-label="Cerrar menú"><X/></button></div>
    <div className="side-caption">TU ESPACIO DE APRENDIZAJE</div>
    <nav>{nav.map(n=><button key={n.id} className={`nav-link ${page===n.id?"active":""}`} onClick={()=>go(n.id)}><n.icon size={19}/>{n.label}{page===n.id&&<i/>}</button>)}</nav>
-   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 4</small></div>
+   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 5</small></div>
   </aside>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Cerrar menú"/>}
   <main className="main">
@@ -59,13 +59,13 @@ export default function App() {
     <div className="section-head below"><div><h2>Actividades disponibles</h2><p>Registra tus prácticas para actualizar tu avance.</p></div></div>
     <Activity emoji="👋" tag="VOCABULARIO · 5 MIN" title="Saludos y presentaciones" description="Practica cómo presentarte y preguntar el nombre de alguien." onComplete={()=>complete(5)}/>
     <Activity emoji="☕" tag="SITUACIÓN REAL · 5 MIN" title="En la cafetería" description="Aprende expresiones para pedir algo de manera amable." onComplete={()=>complete(5)}/>
-    <p className="disclaimer">Estas actividades registran progreso de demostración. Las lecciones interactivas y el tutor IA se incorporarán en fases posteriores.</p>
+    <p className="disclaimer">Estas actividades registran progreso de demostración. Ya puedes practicar conversaciones guiadas y probar el tutor IA en Coffee Shop.</p>
    </section>}
    {page==="explore"&&<section className="content"><div className="eyebrow">LUGARES PARA PRACTICAR</div><h1>Explora tu mundo</h1><p className="intro">Escenarios cotidianos para aprender expresiones que podrás usar en la vida real.</p><div className="world-grid">
     <World emoji="☕" title="Coffee Shop" desc="Explora una cafetería tridimensional." onClick={()=>go("coffee")}/><World emoji="✈️" title="Airport" desc="Muévete por un aeropuerto." onClick={()=>complete(5)}/><World emoji="🛍️" title="Shopping" desc="Pregunta precios y tallas." onClick={()=>complete(5)}/><World emoji="🏙️" title="City Walk" desc="Pide direcciones y explora." onClick={()=>complete(5)}/>
-   </div><div className="info-banner"><Sparkles/><div><b>Un mundo que crecerá contigo</b><p>Este primer escenario ya incorpora exploración 3D. Los personajes y las conversaciones guiadas se integrarán en las próximas fases.</p></div></div></section>}
+   </div><div className="info-banner"><Sparkles/><div><b>Un mundo que crecerá contigo</b><p>Este primer escenario ya incorpora exploración 3D. Este escenario incluye práctica guiada y un tutor conversacional con IA.</p></div></div></section>}
    {page==="coffee"&&<section className="content"><button className="back-world" onClick={()=>go("explore")}><ChevronRight size={16}/> Volver a explorar</button><Suspense fallback={<div className="scene-loading">Preparando tu cafetería 3D…</div>}><CoffeeShopScene onStartConversation={()=>go("conversation")}/></Suspense></section>}
-   {page==="conversation"&&<section className="content"><Suspense fallback={<div className="scene-loading">Preparando la conversación…</div>}><ConversationPractice onComplete={(minutes=5)=>complete(minutes)} onBack={()=>go("coffee")}/></Suspense></section>}
+   {page==="conversation"&&<section className="content"><Suspense fallback={<div className="scene-loading">Preparando la conversación…</div>}><ConversationPractice profile={profile} onComplete={(minutes=5)=>complete(minutes)} onBack={()=>go("coffee")}/></Suspense></section>}
    {page==="profile"&&<section className="content"><div className="eyebrow">CONFIGURACIÓN PERSONAL</div><h1>Mi perfil</h1><p className="intro">Adapta tu experiencia a tus metas y a tu ritmo.</p><div className="profile-grid">
     <div className="panel profile-card"><div className="big-avatar">{profile.name.trim().charAt(0).toUpperCase()||"E"}</div><h2>{profile.name}</h2><p>{profile.nativeLanguage} → {profile.targetLanguage}</p><span className="level-badge"><GraduationCap size={15}/> Nivel {profile.level}</span><div className="summary-row"><span>Objetivo diario</span><b>{profile.dailyGoal} minutos</b></div><div className="summary-row"><span>Actividades</span><b>{progress.completed}</b></div></div>
     <div className="panel form-panel"><div className="panel-title"><span className="panel-symbol purple"><UserRound/></span><h3>Datos de aprendizaje</h3></div>

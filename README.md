@@ -1,38 +1,66 @@
-# LingoWorld AI · Fase 4
+# LingoWorld AI — Fase 5
 
-## Objetivo
-Incorporar una primera experiencia de conversación guiada dentro del escenario Coffee Shop, manteniendo la navegación, el perfil, el progreso local y la escena 3D de la Fase 3.
+## Tutor conversacional con IA
 
-## Novedades
-- Nuevo flujo «Iniciar conversación» desde el escenario 3D Coffee Shop.
-- Conversación contextual con Sarah, la barista, dividida en cinco intercambios.
-- Tres respuestas posibles por turno, con traducción y retroalimentación pedagógica inmediata.
-- Pistas opcionales, avance por turnos, indicador de progreso y resumen final.
-- Registro de una actividad y cinco minutos en el progreso local al completar la práctica.
-- Reinicio para repetir la conversación y retorno al escenario 3D.
-- Módulo de conversación cargado de forma diferida.
-- No requiere API Keys ni servicios externos.
+Esta entrega amplía la Fase 4 sin eliminar la conversación guiada original. Desde Coffee Shop → Conversación guiada puedes elegir **Conversar libremente con Sarah (IA)**.
 
-## Instalación y despliegue
+### Incluye
+- Chat de texto abierto con Sarah en el escenario Coffee Shop.
+- Instrucciones pedagógicas ajustadas al nivel CEFR y a los idiomas del perfil.
+- Traducción al idioma nativo, retroalimentación, corrección sugerida y explicación breve.
+- Gemini como proveedor principal y OpenAI como respaldo automático si Gemini falla.
+- Claves API exclusivamente en una función serverless de Vercel (`/api/tutor`).
+- Límites de entrada, historial y tokens de salida; timeout por proveedor y limitación básica de solicitudes por instancia.
+- La conversación guiada anterior continúa disponible.
+
+## Configuración de Vercel
+
+En el proyecto de Vercel abre **Settings → Environment Variables** y verifica/agrega estas variables privadas para Production, Preview y Development: 
+
+- `GEMINI_API_KEY` — clave de Google AI Studio.
+- `OPENAI_API_KEY` — clave de OpenAI.
+
+Opcionales (tienen valores predeterminados):
+- `GEMINI_MODEL` = `gemini-3.5-flash-lite` (modelo Flash-Lite de bajo costo)
+- `OPENAI_MODEL` = `gpt-4.1-mini`
+
+Después de guardar o cambiar variables, ejecuta un nuevo deployment. Nunca agregues estas claves al código del navegador, al repositorio público ni a variables con prefijo `VITE_`. El archivo `.env.example` solo documenta los nombres; no pongas claves reales allí.
+
+## Arquitectura del gateway
+
+1. El navegador envía el mensaje a `/api/tutor`.
+2. Vercel ejecuta `api/tutor.ts`; las claves permanecen en el servidor y Gemini se autentica mediante el encabezado `x-goog-api-key`, no en la URL.
+3. El gateway intenta Gemini primero.
+4. Si Gemini no está configurado o falla, intenta OpenAI.
+5. Si ambos fallan, devuelve un error controlado sin exponer respuestas internas ni claves.
+
+No se instala un SDK de proveedor: se usan las APIs REST desde el servidor para mantener la dependencia ligera.
+
+## Límites y seguridad pendientes antes de producción
+
+Esta fase **no** incorpora todavía cuentas de usuario, base de datos, cuotas globales persistentes, presupuesto monetario diario, panel administrativo ni medición contable exacta de tokens/costos. El limitador incluido es por instancia de función y puede reiniciarse o no compartirse entre instancias serverless; no debe considerarse una barrera de gasto global. Para producción pública se debe añadir autenticación y cuotas persistentes (por ejemplo, con Supabase/RLS y control transaccional) antes de abrir el endpoint sin restricciones.
+
+La app registra el tiempo de práctica como estimación de la sesión, no como cronómetro exacto. El tutor de esta fase es de texto: voz, reconocimiento de voz y personajes animados quedan para fases posteriores.
+
+## Despliegue
+
 1. Descarga y extrae el ZIP.
-2. Reemplaza el contenido del repositorio GitHub conectado a Vercel por estos archivos.
-3. Haz commit/push y espera a que Vercel termine el despliegue.
-4. Entra en Explorar mundo → Coffee Shop → Iniciar conversación.
+2. Sustituye en GitHub todos los archivos del proyecto por los de esta entrega, incluyendo la carpeta `api/`.
+3. Comprueba las dos variables API en Vercel.
+4. Haz commit y espera el deployment.
+5. Abre Coffee Shop → Conversación guiada → Conversar libremente con Sarah (IA).
 
 ## Pruebas de aceptación
-- La aplicación inicia y conserva el perfil y progreso guardados en el dispositivo.
-- Coffee Shop sigue mostrando el entorno 3D y sus cuatro puntos interactivos.
-- El botón «Iniciar conversación» abre la práctica con Sarah.
-- Cada turno permite seleccionar una sola respuesta.
-- Se muestra retroalimentación correcta o correctiva y se puede continuar.
-- La pista se puede mostrar y ocultar.
-- Al completar los cinco turnos aparece el resumen con puntuación.
-- Completar la práctica registra una actividad y cinco minutos en Mi aprendizaje.
-- Se puede repetir la práctica y volver al escenario.
-- Comprobar la experiencia en Android, en orientación vertical y horizontal.
 
-## Límites deliberados
-Las respuestas de Sarah están predefinidas. Esta fase no incluye generación de respuestas con IA, conversación libre, reconocimiento de voz, síntesis de voz, evaluación de pronunciación ni persistencia en la nube. La integración del tutor IA se reserva para la Fase 5; la voz se incorporará después de validar el flujo conversacional y definir sus permisos y costos.
+- El build de Vercel termina correctamente.
+- El chat responde a un mensaje en inglés.
+- La respuesta incluye traducción y retroalimentación.
+- Una respuesta correcta no recibe correcciones inventadas.
+- Un error del proveedor principal activa el respaldo cuando está configurado.
+- Si ambos proveedores fallan, aparece un mensaje controlado.
+- El endpoint no devuelve claves ni errores internos.
+- La conversación guiada y las funciones anteriores siguen operativas en Android y escritorio.
 
-## Dependencias
-React 18, TypeScript, Vite, Three.js, React Three Fiber, Drei y Lucide React. No se añaden dependencias nuevas en esta fase.
+## Desarrollo local
+
+`npm install` y `npm run dev` sirven para la interfaz. Para probar `/api/tutor` localmente se requiere Vercel CLI (`vercel dev`) y las variables privadas en un entorno local seguro.
