@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode, lazy, Suspense } from "react";
 import { Home, BookOpen, Compass, UserRound, Globe2, Target, Clock3, Flame, ChevronRight, Sparkles, Check, Pencil, RotateCcw, Menu, X, GraduationCap, ChartNoAxesColumnIncreasing } from "lucide-react";
 
-type Page = "home" | "learning" | "explore" | "profile";
+const CoffeeShopScene = lazy(() => import("./CoffeeShopScene"));
+type Page = "home" | "learning" | "explore" | "profile" | "coffee";
 type Level = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 type Profile = { name:string; nativeLanguage:string; targetLanguage:string; level:Level; dailyGoal:number; reason:string };
 type Progress = { completed:number; minutes:number; streak:number; lastVisit:string };
@@ -38,11 +39,11 @@ export default function App() {
    <div className="brand"><span className="brand-icon"><Globe2/></span><span>LingoWorld <b>AI</b></span><button className="close-menu" onClick={()=>setMenu(false)} aria-label="Cerrar menú"><X/></button></div>
    <div className="side-caption">TU ESPACIO DE APRENDIZAJE</div>
    <nav>{nav.map(n=><button key={n.id} className={`nav-link ${page===n.id?"active":""}`} onClick={()=>go(n.id)}><n.icon size={19}/>{n.label}{page===n.id&&<i/>}</button>)}</nav>
-   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 2</small></div>
+   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 3</small></div>
   </aside>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Cerrar menú"/>}
   <main className="main">
-   <header className="topbar"><button className="menu-button" onClick={()=>setMenu(true)} aria-label="Abrir menú"><Menu/></button><div className="crumb">LingoWorld <span>/</span> {nav.find(n=>n.id===page)?.label}</div><button className="user-chip" onClick={()=>go("profile")}><span>{profile.name.trim().charAt(0).toUpperCase()||"E"}</span><b>{profile.name}</b><ChevronRight size={15}/></button></header>
+   <header className="topbar"><button className="menu-button" onClick={()=>setMenu(true)} aria-label="Abrir menú"><Menu/></button><div className="crumb">LingoWorld <span>/</span> {page==="coffee"?"Coffee Shop":nav.find(n=>n.id===page)?.label}</div><button className="user-chip" onClick={()=>go("profile")}><span>{profile.name.trim().charAt(0).toUpperCase()||"E"}</span><b>{profile.name}</b><ChevronRight size={15}/></button></header>
    {page==="home"&&<section className="content">
     <div className="welcome"><div><div className="eyebrow">{greeting.toUpperCase()}</div><h1>¡Hola, {profile.name.trim().split(" ")[0]||"estudiante"}! <em>✦</em></h1><p>Tu próximo paso en {profile.targetLanguage.toLowerCase()} comienza aquí.</p></div><span className="level-badge"><GraduationCap size={16}/> Nivel {profile.level}</span></div>
     <div className="hero"><div className="hero-copy"><div className="hero-kicker"><Sparkles size={14}/> TU AVENTURA COMIENZA</div><h2>Aprende un idioma.<br/><span>Abre un mundo.</span></h2><p>Practica a tu ritmo, gana confianza y convierte cada pequeño paso en progreso real.</p><button className="primary" onClick={()=>go("explore")}>Explorar el mundo <ChevronRight size={17}/></button></div><div className="hero-art"><div className="sun"/><div className="hill back"/><div className="hill front"/><div className="character">🧑‍🚀</div><span className="bubble one">Hello!</span><span className="bubble two">¡Hola!</span></div></div>
@@ -60,8 +61,9 @@ export default function App() {
     <p className="disclaimer">Estas actividades registran progreso de demostración. Las lecciones interactivas y el tutor IA se incorporarán en fases posteriores.</p>
    </section>}
    {page==="explore"&&<section className="content"><div className="eyebrow">LUGARES PARA PRACTICAR</div><h1>Explora tu mundo</h1><p className="intro">Escenarios cotidianos para aprender expresiones que podrás usar en la vida real.</p><div className="world-grid">
-    <World emoji="☕" title="Coffee Shop" desc="Pide una bebida y conversa." onClick={()=>complete(5)}/><World emoji="✈️" title="Airport" desc="Muévete por un aeropuerto." onClick={()=>complete(5)}/><World emoji="🛍️" title="Shopping" desc="Pregunta precios y tallas." onClick={()=>complete(5)}/><World emoji="🏙️" title="City Walk" desc="Pide direcciones y explora." onClick={()=>complete(5)}/>
-   </div><div className="info-banner"><Sparkles/><div><b>Un mundo que crecerá contigo</b><p>Los personajes 3D y las conversaciones guiadas llegarán en las próximas fases.</p></div></div></section>}
+    <World emoji="☕" title="Coffee Shop" desc="Explora una cafetería tridimensional." onClick={()=>go("coffee")}/><World emoji="✈️" title="Airport" desc="Muévete por un aeropuerto." onClick={()=>complete(5)}/><World emoji="🛍️" title="Shopping" desc="Pregunta precios y tallas." onClick={()=>complete(5)}/><World emoji="🏙️" title="City Walk" desc="Pide direcciones y explora." onClick={()=>complete(5)}/>
+   </div><div className="info-banner"><Sparkles/><div><b>Un mundo que crecerá contigo</b><p>Este primer escenario ya incorpora exploración 3D. Los personajes y las conversaciones guiadas se integrarán en las próximas fases.</p></div></div></section>}
+   {page==="coffee"&&<section className="content"><button className="back-world" onClick={()=>go("explore")}><ChevronRight size={16}/> Volver a explorar</button><Suspense fallback={<div className="scene-loading">Preparando tu cafetería 3D…</div>}><CoffeeShopScene/></Suspense></section>}
    {page==="profile"&&<section className="content"><div className="eyebrow">CONFIGURACIÓN PERSONAL</div><h1>Mi perfil</h1><p className="intro">Adapta tu experiencia a tus metas y a tu ritmo.</p><div className="profile-grid">
     <div className="panel profile-card"><div className="big-avatar">{profile.name.trim().charAt(0).toUpperCase()||"E"}</div><h2>{profile.name}</h2><p>{profile.nativeLanguage} → {profile.targetLanguage}</p><span className="level-badge"><GraduationCap size={15}/> Nivel {profile.level}</span><div className="summary-row"><span>Objetivo diario</span><b>{profile.dailyGoal} minutos</b></div><div className="summary-row"><span>Actividades</span><b>{progress.completed}</b></div></div>
     <div className="panel form-panel"><div className="panel-title"><span className="panel-symbol purple"><UserRound/></span><h3>Datos de aprendizaje</h3></div>
@@ -78,4 +80,4 @@ export default function App() {
 }
 function Stat({icon,label,value,detail,tone}:{icon:ReactNode;label:string;value:string;detail:string;tone:string}){return <div className="stat"><span className={`stat-icon ${tone}`}>{icon}</span><div><small>{label}</small><strong>{value}</strong><em>{detail}</em></div></div>}
 function Activity({emoji,tag,title,description,onComplete}:{emoji:string;tag:string;title:string;description:string;onComplete:()=>void}){return <div className="activity"><div className="activity-emoji">{emoji}</div><div className="activity-copy"><small>{tag}</small><h3>{title}</h3><p>{description}</p></div><button className="secondary" onClick={onComplete}><Check size={15}/> Completada</button></div>}
-function World({emoji,title,desc,onClick}:{emoji:string;title:string;desc:string;onClick:()=>void}){return <button className="world-card" onClick={()=>{onClick();alert("Escenario de demostración: el contenido interactivo se añadirá en una fase posterior.");}}><div>{emoji}</div><small>PRÓXIMAMENTE</small><h3>{title}</h3><p>{desc}</p><b>Ver escenario <ChevronRight size={14}/></b></button>}
+function World({emoji,title,desc,onClick}:{emoji:string;title:string;desc:string;onClick:()=>void}){const ready=title==="Coffee Shop";return <button className="world-card" onClick={()=>ready?onClick():alert("Este escenario se habilitará en una fase posterior.")}><div>{emoji}</div><small>{ready?"DISPONIBLE · 3D":"PRÓXIMAMENTE"}</small><h3>{title}</h3><p>{desc}</p><b>{ready?"Entrar al escenario":"Ver escenario"} <ChevronRight size={14}/></b></button>}
