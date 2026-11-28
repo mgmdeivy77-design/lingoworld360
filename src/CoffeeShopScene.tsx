@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { Environment, Float, Html, OrbitControls, RoundedBox, Text } from '@react-three/drei';
 import { Suspense, useState } from 'react';
+import { MessageCircle, ArrowRight } from 'lucide-react';
 import type { ThreeEvent } from '@react-three/fiber';
 
 const details: Record<string, { title: string; body: string; phrase: string; translation: string }> = {
@@ -64,11 +65,11 @@ function CafeModel({ onSelect }: { onSelect: (key: string) => void }) {
   </>;
 }
 
-export default function CoffeeShopScene() {
+export default function CoffeeShopScene({ onStartConversation }: { onStartConversation: () => void }) {
   const [selected, setSelected] = useState<string | null>(null);
   const item = selected ? details[selected] : null;
   return <div className="cafe-experience">
-    <div className="cafe-toolbar"><div><span className="cafe-kicker">LINGOWORLD · 3D WORLD</span><h2>☕ Coffee Shop</h2><p>Explora el lugar y selecciona los puntos brillantes.</p></div><span className="cafe-level">ESCENARIO 01</span></div>
+    <div className="cafe-toolbar"><div><span className="cafe-kicker">LINGOWORLD · 3D WORLD</span><h2>☕ Coffee Shop</h2><p>Explora el lugar y selecciona los puntos brillantes.</p></div><div className="cafe-header-actions"><span className="cafe-level">ESCENARIO 01</span><button className="primary" onClick={onStartConversation}><MessageCircle size={16}/> Iniciar conversación <ArrowRight size={15}/></button></div></div>
     <div className="cafe-canvas-wrap">
       <Canvas camera={{ position: [8, 6.4, 9], fov: 42 }} dpr={[1, 1.5]} shadows gl={{ antialias: true, powerPreference: 'low-power' }}>
         <Suspense fallback={null}><CafeModel onSelect={setSelected} /><OrbitControls makeDefault minDistance={7} maxDistance={16} maxPolarAngle={Math.PI / 2.05} minPolarAngle={0.35} target={[0, 1, 0]} /></Suspense>
@@ -76,6 +77,6 @@ export default function CoffeeShopScene() {
       <div className="cafe-hint">Arrastra para mirar · Pellizca para acercar</div>
       {item && <div className="cafe-info"><button className="cafe-info-close" onClick={() => setSelected(null)} aria-label="Cerrar">×</button><small>ENGLISH IN CONTEXT</small><h3>{item.title}</h3><p>{item.body}</p><strong>{item.phrase}</strong><span>{item.translation}</span></div>}
     </div>
-    <div className="cafe-bottom"><span><i/> 4 puntos interactivos</span><span>Vista 3D optimizada para móvil</span></div>
+    <div className="cafe-bottom"><span><i/> 4 puntos interactivos · Sarah te espera</span><span>Vista 3D optimizada para móvil</span></div>
   </div>;
 }
