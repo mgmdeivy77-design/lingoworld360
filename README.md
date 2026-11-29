@@ -64,3 +64,26 @@ La app registra el tiempo de práctica como estimación de la sesión, no como c
 ## Desarrollo local
 
 `npm install` y `npm run dev` sirven para la interfaz. Para probar `/api/tutor` localmente se requiere Vercel CLI (`vercel dev`) y las variables privadas en un entorno local seguro.
+
+
+## Fase 6 · Vocabulario personal y repetición espaciada
+
+Esta actualización conserva las funciones de las fases 1–5.1 e incorpora una sección **Mi vocabulario**:
+
+- Guardar palabras o expresiones, significado y ejemplo.
+- Repasar mediante tarjetas de recuerdo activo.
+- Calificar cada recuerdo como Otra vez, Difícil, Bien o Fácil.
+- Programar repasos locales: 10 minutos para «Otra vez»; intervalos progresivos para las demás valoraciones.
+- Buscar y eliminar elementos de la colección.
+- Persistir la colección en el almacenamiento local del navegador.
+
+**Limitación importante:** esta primera entrega no sincroniza vocabulario entre dispositivos ni lo extrae automáticamente de las conversaciones con Sarah. Tampoco mide dominio lingüístico; el algoritmo de intervalos es deliberadamente sencillo y sirve como apoyo de estudio.
+
+### Despliegue
+1. Descomprime el ZIP y sube el contenido al repositorio de GitHub que ya conecta con Vercel, sustituyendo los archivos de la versión anterior.
+2. Vercel debe iniciar un nuevo despliegue automáticamente.
+3. No cambies las variables `GEMINI_API_KEY`, `OPENAI_API_KEY`, `GEMINI_MODEL` ni `OPENAI_MODEL`.
+4. Abre la aplicación y entra en **Mi vocabulario**. Añade una palabra de prueba, recarga la página y confirma que permanece guardada.
+5. Repasa la tarjeta y prueba las cuatro valoraciones. Comprueba que el contador de pendientes y la fecha de próximo repaso se actualizan.
+
+La colección queda en el navegador/dispositivo actual. No borres los datos del sitio durante la prueba.
