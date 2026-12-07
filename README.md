@@ -113,3 +113,19 @@ Esta actualización añade acciones dentro del chat para guardar una expresión 
 5. Confirmar que la conversación IA, voz, vocabulario, escenario 3D y perfil siguen funcionando.
 
 Los registros se guardan en el navegador/dispositivo actual; todavía no existe sincronización entre dispositivos ni cuentas de usuario.
+
+
+## Fase 7.1.1 · Adaptación responsive integral
+
+- Amplía el área útil en monitores grandes sin estirar indefinidamente los bloques de lectura.
+- Ajusta la distribución para laptops y pantallas intermedias.
+- Convierte la navegación lateral en menú desplegable en tabletas y móviles.
+- Reorganiza paneles, formularios, tarjetas y controles para evitar compresión y desbordamientos horizontales.
+- Ajusta el escenario 3D y las áreas de conversación para ocupar el ancho disponible.
+- Incrementa la versión de caché del service worker para que el navegador solicite los estilos actualizados.
+
+**Alcance de verificación:** se revisaron los puntos de quiebre y las reglas CSS del proyecto y se incorporaron ajustes específicos. No se pudo ejecutar la compilación de producción en este entorno porque la instalación de dependencias no terminó; por tanto, la compilación y la comprobación visual real en diferentes resoluciones deben confirmarse en el despliegue Preview de Vercel.
+
+### Prueba responsive recomendada
+
+Comprobar al menos 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 768×1024, 390×844 y 320×640. Revisar que no aparezca desplazamiento horizontal, que el menú se abra y cierre correctamente y que el chat, vocabulario, evidencias y escena 3D sigan siendo utilizables.
