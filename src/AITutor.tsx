@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, Mic, MicOff, RotateCcw, Send, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, Mic, RotateCcw, Send, Sparkles, Volume2, VolumeX, BookmarkPlus } from 'lucide-react';
+import { classifyEvidence, saveEvidence } from './learningEvidence';
+import { addVocabularyWord } from './vocabularyStore';
 
 type Profile = { name: string; nativeLanguage: string; targetLanguage: string; level: string };
 type Message = { role: 'user' | 'assistant'; content: string; translation?: string; correction?: string; correctedSentence?: string; explanation?: string; encouragement?: string; followUpQuestion?: string; followUpTranslation?: string; provider?: string };
@@ -31,6 +33,8 @@ export default function AITutor({ profile, onBack, onComplete }: { profile: Prof
   const [speechSupported, setSpeechSupported] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [slowVoice, setSlowVoice] = useState(false);
+  const [savedCorrections, setSavedCorrections] = useState<string[]>([]);
+  const [saveNotice, setSaveNotice] = useState('');
   const recognitionRef = useRef<Recognition | null>(null);
   const userTurns = messages.filter(m => m.role === 'user').length;
   const limitReached = userTurns >= 8;
@@ -107,6 +111,13 @@ export default function AITutor({ profile, onBack, onComplete }: { profile: Prof
       const result = data as ApiResult;
       const assistantMessage: Message = { role: 'assistant', content: result.reply, translation: result.translation, correction: result.correction, correctedSentence: result.correctedSentence, explanation: result.explanation, encouragement: result.encouragement, followUpQuestion: result.followUpQuestion, followUpTranslation: result.followUpTranslation, provider: result.fallback ? 'OpenAI · respaldo' : result.provider };
       setMessages(prev => [...prev, assistantMessage]);
+      saveEvidence({
+        scenario: 'Coffee Shop', learnerText: text, tutorReply: result.reply,
+        correctedSentence: result.correctedSentence || '',
+        feedback: [result.correction, result.explanation].filter(Boolean).join(' '),
+        category: classifyEvidence(text, result.correctedSentence || '', [result.correction, result.explanation].filter(Boolean).join(' ')),
+        outcome: result.correctedSentence || result.correction ? 'correction-provided' : 'no-correction-provided',
+      });
       if (voiceEnabled) speak(`${result.reply} ${result.followUpQuestion}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Ocurrió un error. Inténtalo de nuevo.');
@@ -114,7 +125,7 @@ export default function AITutor({ profile, onBack, onComplete }: { profile: Prof
       setDraft(text);
     } finally { setBusy(false); }
   };
-  const restart = () => { window.speechSynthesis?.cancel(); setMessages([greeting]); setDraft(''); setError(''); setFinished(false); };
+  const restart = () => { window.speechSynthesis?.cancel(); setMessages([greeting]); setDraft(''); setError(''); setFinished(false); setSavedCorrections([]); setSaveNotice(''); };
   const toggleVoice = () => { setVoiceEnabled(value => { if (value) window.speechSynthesis?.cancel(); return !value; }); };
 
   return <section className="ai-tutor-page">
@@ -134,13 +145,16 @@ export default function AITutor({ profile, onBack, onComplete }: { profile: Prof
             <div className="ai-message-role">{m.role === 'assistant' ? 'SARAH' : 'TÚ'}</div>
             <p>{m.content}</p>
             {m.role === 'assistant' && <button type="button" className="message-speak" onClick={() => speak(`${m.content} ${m.followUpQuestion || ''}`)} aria-label="Escuchar respuesta de Sarah"><Volume2 size={14}/> Escuchar</button>}
+
             {m.translation && <div className="ai-translation">{m.translation}</div>}
             {m.followUpQuestion && <div className="ai-next-question"><b>Sarah te pregunta:</b><p>{m.followUpQuestion}</p><small>{m.followUpTranslation}</small></div>}
-            {m.correction && <div className="ai-feedback"><b><CheckCircle2 size={13}/> Retroalimentación</b><p>{m.correction}</p>{m.correctedSentence && <p className="ai-corrected"><strong>Forma natural:</strong> {m.correctedSentence}</p>}{m.explanation && <p>{m.explanation}</p>}{m.encouragement && <em>{m.encouragement}</em>}</div>}
+            {m.followUpQuestion && <button type="button" className="message-save-expression" disabled={savedCorrections.includes(`phrase-${i}`)} onClick={() => { const ok = addVocabularyWord(m.followUpQuestion || '', m.followUpTranslation || 'Traducción pendiente.', m.content); if (ok) { setSavedCorrections(prev => [...prev, `phrase-${i}`]); setSaveNotice('Expresión de Sarah guardada en Mi vocabulario.'); } else { setSaveNotice('Esta expresión ya está guardada o no se pudo guardar.'); } }}><BookmarkPlus size={13}/>{savedCorrections.includes(`phrase-${i}`) ? 'Expresión guardada' : 'Guardar expresión de Sarah'}</button>}
+            {m.correction && <div className="ai-feedback"><b><CheckCircle2 size={13}/> Retroalimentación</b><p>{m.correction}</p>{m.correctedSentence && <p className="ai-corrected"><strong>Forma natural:</strong> {m.correctedSentence}</p>}{m.explanation && <p>{m.explanation}</p>}{m.encouragement && <em>{m.encouragement}</em>}{m.correctedSentence && <button type="button" className="save-correction" disabled={savedCorrections.includes(`${i}`)} onClick={() => { const ok = addVocabularyWord(m.correctedSentence || '', m.explanation || m.correction || 'Expresión corregida por Sarah.', m.content); if (ok) { setSavedCorrections(prev => [...prev, `${i}`]); setSaveNotice('Corrección guardada en Mi vocabulario.'); } else { setSaveNotice('Esta expresión ya está guardada o no se pudo guardar.'); } }}><BookmarkPlus size={13}/>{savedCorrections.includes(`${i}`) ? 'Guardada en Mi vocabulario' : 'Guardar corrección'}</button>}</div>}
             {m.provider && m.role === 'assistant' && i > 0 && <small className="ai-provider">Modelo: {m.provider}</small>}
           </article>)}
           {busy && <div className="ai-thinking"><LoaderCircle size={16}/> Sarah está pensando…</div>}
         </div>
+        {saveNotice && <div className="vocab-notice" role="status">{saveNotice}</div>}
         {error && <div className="ai-error" role="alert">{error}</div>}
         <form className="ai-compose" onSubmit={e => { e.preventDefault(); void send(); }}>
           <textarea value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }} placeholder={limitReached ? 'Has completado los 8 intercambios de esta sesión.' : `Escribe o dicta tu respuesta en ${profile.targetLanguage}…`} maxLength={1200} rows={2} disabled={busy || limitReached}/>

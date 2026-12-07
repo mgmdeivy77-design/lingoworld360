@@ -87,3 +87,29 @@ Esta actualización conserva las funciones de las fases 1–5.1 e incorpora una 
 5. Repasa la tarjeta y prueba las cuatro valoraciones. Comprueba que el contador de pendientes y la fecha de próximo repaso se actualizan.
 
 La colección queda en el navegador/dispositivo actual. No borres los datos del sitio durante la prueba.
+
+
+## Fase 6.1 · Integración de vocabulario con Sarah
+
+Esta actualización añade acciones dentro del chat para guardar una expresión escrita por el estudiante o una corrección sugerida por Sarah directamente en **Mi vocabulario**. Se reutiliza la colección local existente (`lingoworld-vocabulary-v1`), por lo que no se crea una segunda biblioteca ni se modifican los elementos guardados. Si la expresión ya existe, se evita duplicarla.
+
+## Fase 7.1 · Registro de evidencias de aprendizaje
+
+- Registra la intervención escrita/enviada por el estudiante y la respuesta satisfactoria de Sarah.
+- Guarda la corrección sugerida y la retroalimentación cuando existen.
+- Clasifica inicialmente cada evidencia como gramática, vocabulario, expresión o general mediante reglas transparentes y sencillas.
+- Incluye la pantalla **Mis evidencias**, con filtros, contadores y eliminación individual o total.
+- Solo se registra una intervención después de que el usuario la envía y el servidor devuelve una respuesta correcta. El texto provisional del micrófono no se registra.
+- El almacenamiento es local, limitado a las 1,000 evidencias más recientes.
+
+**Límite pedagógico:** una respuesta sin corrección no equivale a una respuesta perfecta. La categoría automática es orientativa y no representa un diagnóstico de competencia ni una medición validada de dominio. Esta fase recopila evidencias; no infiere todavía dificultades persistentes ni adapta el plan de estudio.
+
+### Validación recomendada
+
+1. Enviar un mensaje a Sarah y comprobar que aparece una evidencia en **Mis evidencias**.
+2. Dictar una respuesta, corregir la transcripción y enviarla; verificar que solo se registra el texto enviado.
+3. Guardar una expresión y una corrección desde el chat; comprobar que aparecen en **Mi vocabulario** tras recargar.
+4. Eliminar una evidencia y luego probar el filtro de categorías.
+5. Confirmar que la conversación IA, voz, vocabulario, escenario 3D y perfil siguen funcionando.
+
+Los registros se guardan en el navegador/dispositivo actual; todavía no existe sincronización entre dispositivos ni cuentas de usuario.

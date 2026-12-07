@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode, lazy, Suspense } from "react";
-import { Home, BookOpen, Compass, UserRound, Globe2, Target, Clock3, Flame, ChevronRight, Sparkles, Check, Pencil, RotateCcw, Menu, X, GraduationCap, ChartNoAxesColumnIncreasing, Languages } from "lucide-react";
+import { Home, BookOpen, Compass, UserRound, Globe2, Target, Clock3, Flame, ChevronRight, Sparkles, Check, Pencil, RotateCcw, Menu, X, GraduationCap, ChartNoAxesColumnIncreasing, Languages, ClipboardList } from "lucide-react";
 
 const CoffeeShopScene = lazy(() => import("./CoffeeShopScene"));
 const ConversationPractice = lazy(() => import("./ConversationPractice"));
 const VocabularyLab = lazy(() => import("./VocabularyLab"));
-type Page = "home" | "learning" | "explore" | "profile" | "coffee" | "conversation" | "vocabulary";
+const LearningEvidenceLab = lazy(() => import("./LearningEvidenceLab"));
+type Page = "home" | "learning" | "explore" | "profile" | "coffee" | "conversation" | "vocabulary" | "evidence";
 type Level = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 type Profile = { name:string; nativeLanguage:string; targetLanguage:string; level:Level; dailyGoal:number; reason:string };
 type Progress = { completed:number; minutes:number; streak:number; lastVisit:string };
@@ -34,14 +35,14 @@ export default function App() {
  const setField=<K extends keyof Profile>(key:K,value:Profile[K])=>setProfile(p=>({...p,[key]:value}));
  const complete=(minutes=5)=>{const today=new Date().toDateString();setProgress(p=>({...p,completed:p.completed+1,minutes:p.minutes+minutes,streak:p.lastVisit===today?p.streak:p.streak+1,lastVisit:today}));};
  const install=async()=>{const e=installEvent as (Event & {prompt?:()=>Promise<void>})|null;if(e?.prompt){await e.prompt();setInstallEvent(null);}else alert("Abre el menú del navegador y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».");};
- const nav=[{id:"home" as Page,label:"Inicio",icon:Home},{id:"learning" as Page,label:"Mi aprendizaje",icon:BookOpen},{id:"vocabulary" as Page,label:"Mi vocabulario",icon:Languages},{id:"explore" as Page,label:"Explorar mundo",icon:Compass},{id:"profile" as Page,label:"Mi perfil",icon:UserRound}];
+ const nav=[{id:"home" as Page,label:"Inicio",icon:Home},{id:"learning" as Page,label:"Mi aprendizaje",icon:BookOpen},{id:"vocabulary" as Page,label:"Mi vocabulario",icon:Languages},{id:"evidence" as Page,label:"Mis evidencias",icon:ClipboardList},{id:"explore" as Page,label:"Explorar mundo",icon:Compass},{id:"profile" as Page,label:"Mi perfil",icon:UserRound}];
  const go=(p:Page)=>{setPage(p);setMenu(false);};
  return <div className="app-shell">
   <aside className={`sidebar ${menu?"open":""}`}>
    <div className="brand"><span className="brand-icon"><Globe2/></span><span>LingoWorld <b>AI</b></span><button className="close-menu" onClick={()=>setMenu(false)} aria-label="Cerrar menú"><X/></button></div>
    <div className="side-caption">TU ESPACIO DE APRENDIZAJE</div>
    <nav>{nav.map(n=><button key={n.id} className={`nav-link ${page===n.id?"active":""}`} onClick={()=>go(n.id)}><n.icon size={19}/>{n.label}{page===n.id&&<i/>}</button>)}</nav>
-   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 6</small></div>
+   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 7.1</small></div>
   </aside>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Cerrar menú"/>}
   <main className="main">
@@ -63,6 +64,7 @@ export default function App() {
     <p className="disclaimer">Estas actividades registran progreso de demostración. Ya puedes practicar conversaciones guiadas y probar el tutor IA en Coffee Shop.</p>
    </section>}
    {page==="vocabulary"&&<Suspense fallback={<div className="content">Cargando vocabulario…</div>}><VocabularyLab targetLanguage={profile.targetLanguage}/></Suspense>}
+   {page==="evidence"&&<Suspense fallback={<div className="content">Cargando evidencias…</div>}><LearningEvidenceLab/></Suspense>}
    {page==="explore"&&<section className="content"><div className="eyebrow">LUGARES PARA PRACTICAR</div><h1>Explora tu mundo</h1><p className="intro">Escenarios cotidianos para aprender expresiones que podrás usar en la vida real.</p><div className="world-grid">
     <World emoji="☕" title="Coffee Shop" desc="Explora una cafetería tridimensional." onClick={()=>go("coffee")}/><World emoji="✈️" title="Airport" desc="Muévete por un aeropuerto." onClick={()=>complete(5)}/><World emoji="🛍️" title="Shopping" desc="Pregunta precios y tallas." onClick={()=>complete(5)}/><World emoji="🏙️" title="City Walk" desc="Pide direcciones y explora." onClick={()=>complete(5)}/>
    </div><div className="info-banner"><Sparkles/><div><b>Un mundo que crecerá contigo</b><p>Este primer escenario ya incorpora exploración 3D. Este escenario incluye práctica guiada y un tutor conversacional con IA.</p></div></div></section>}
