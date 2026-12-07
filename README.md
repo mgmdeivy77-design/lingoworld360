@@ -129,3 +129,23 @@ Los registros se guardan en el navegador/dispositivo actual; todavía no existe 
 ### Prueba responsive recomendada
 
 Comprobar al menos 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 768×1024, 390×844 y 320×640. Revisar que no aparezca desplazamiento horizontal, que el menú se abra y cierre correctamente y que el chat, vocabulario, evidencias y escena 3D sigan siendo utilizables.
+
+
+## Actualización 7.1.1 — corrección de diseño adaptable y despliegue
+
+- Se corrigió el ancho del contenedor principal en escritorio: ahora descuenta el ancho real de la barra lateral fija, evitando que el contenido se extienda fuera del viewport y quede cortado.
+- Se reorganizaron los puntos de quiebre para escritorio, tabletas y móviles; la navegación lateral pasa a menú superpuesto hasta 900 px.
+- Se añadieron límites de ancho mínimo, ajuste de columnas y control de desbordamiento para paneles, formularios, conversación, vocabulario y evidencias.
+- El panel informativo del escenario 3D puede desplazarse internamente si su contenido supera la altura disponible.
+- Se actualizó el indicador visible a “FASE 7.1.1 RESPONSIVE”, el paquete a 0.5.2 y la caché del service worker a v7.
+- `vercel.json` especifica `npm install`, `npm run build` y `dist` como salida.
+
+### Publicación correcta en Vercel
+
+1. Extrae el ZIP y entra en la carpeta `lingoworld360-main`.
+2. Sube **el contenido de esa carpeta** a la raíz del repositorio conectado a Vercel (donde deben quedar `package.json`, `src/`, `public/` y `vercel.json`). No subas solamente el archivo ZIP ni dejes una carpeta anidada adicional, salvo que configures esa carpeta como Root Directory en Vercel.
+3. Confirma que el nuevo commit aparece en GitHub y que Vercel crea un deployment nuevo.
+4. En Vercel, revisa que el deployment use el commit nuevo y que el build ejecute `npm run build`. Si falla, revisa el log; la aplicación anterior puede seguir publicada mientras no se complete el deployment nuevo.
+5. Después de publicar, realiza una recarga forzada (Ctrl+F5) o cierra y vuelve a abrir la PWA para que el navegador active la nueva caché.
+
+**Identificador visual esperado:** el pie de la barra lateral debe mostrar `LINGOWORLD AI · FASE 7.1.1 RESPONSIVE` y la pestaña del navegador `LingoWorld AI · 7.1.1`.
