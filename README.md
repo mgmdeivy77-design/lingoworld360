@@ -149,3 +149,18 @@ Comprobar al menos 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 768×
 5. Después de publicar, realiza una recarga forzada (Ctrl+F5) o cierra y vuelve a abrir la PWA para que el navegador active la nueva caché.
 
 **Identificador visual esperado:** el pie de la barra lateral debe mostrar `LINGOWORLD AI · FASE 7.1.1 RESPONSIVE` y la pestaña del navegador `LingoWorld AI · 7.1.1`.
+
+## Fase 7.2 · Panel de progreso basado en datos reales disponibles
+
+Esta fase actualiza **Mi aprendizaje** para presentar indicadores derivados de los datos que la aplicación sí registra:
+
+- Interacciones confirmadas con Sarah.
+- Actividad de conversación de los últimos siete días.
+- Días con conversación registrada y racha consecutiva calculada a partir de esas fechas.
+- Distribución de las categorías asignadas automáticamente a las evidencias.
+- Palabras y expresiones guardadas, pendientes de repaso y cantidad acumulada de repasos.
+- Interacciones recientes y si Sarah ofreció una sugerencia de corrección.
+
+**Límites de interpretación:** las categorías son automáticas y orientativas; no diagnostican dificultades ni miden competencia. Una sugerencia de Sarah no equivale necesariamente a un error. El proyecto todavía no registra duración real de sesiones ni dispone de una evaluación validada de comprensión, pronunciación, escritura o conversación. Por eso el panel no inventa minutos, porcentajes de dominio ni puntuaciones de nivel.
+
+Los datos siguen almacenándose localmente en el navegador y dispositivo. Esta fase no incorpora cuentas, sincronización ni base de datos.

@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState, type ReactNode, lazy, Suspense } from "react";
-import { Home, BookOpen, Compass, UserRound, Globe2, Target, Clock3, Flame, ChevronRight, Sparkles, Check, Pencil, RotateCcw, Menu, X, GraduationCap, ChartNoAxesColumnIncreasing, Languages, ClipboardList } from "lucide-react";
+import { useEffect, useMemo, useState, lazy, Suspense } from "react";
+import { Home, BookOpen, Compass, UserRound, Globe2, ChevronRight, Sparkles, Check, RotateCcw, Menu, X, GraduationCap, ChartNoAxesColumnIncreasing, Languages, ClipboardList } from "lucide-react";
 
 const CoffeeShopScene = lazy(() => import("./CoffeeShopScene"));
 const ConversationPractice = lazy(() => import("./ConversationPractice"));
 const VocabularyLab = lazy(() => import("./VocabularyLab"));
 const LearningEvidenceLab = lazy(() => import("./LearningEvidenceLab"));
+const LearningDashboard = lazy(() => import("./LearningDashboard"));
 type Page = "home" | "learning" | "explore" | "profile" | "coffee" | "conversation" | "vocabulary" | "evidence";
 type Level = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 type Profile = { name:string; nativeLanguage:string; targetLanguage:string; level:Level; dailyGoal:number; reason:string };
@@ -37,12 +38,13 @@ export default function App() {
  const install=async()=>{const e=installEvent as (Event & {prompt?:()=>Promise<void>})|null;if(e?.prompt){await e.prompt();setInstallEvent(null);}else alert("Abre el menú del navegador y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».");};
  const nav=[{id:"home" as Page,label:"Inicio",icon:Home},{id:"learning" as Page,label:"Mi aprendizaje",icon:BookOpen},{id:"vocabulary" as Page,label:"Mi vocabulario",icon:Languages},{id:"evidence" as Page,label:"Mis evidencias",icon:ClipboardList},{id:"explore" as Page,label:"Explorar mundo",icon:Compass},{id:"profile" as Page,label:"Mi perfil",icon:UserRound}];
  const go=(p:Page)=>{setPage(p);setMenu(false);};
+ useEffect(()=>{const handler=(event:Event)=>{const target=(event as CustomEvent<Page>).detail;if(target)go(target);};window.addEventListener("lingoworld:navigate",handler);return()=>window.removeEventListener("lingoworld:navigate",handler);},[]);
  return <div className="app-shell">
   <aside className={`sidebar ${menu?"open":""}`}>
    <div className="brand"><span className="brand-icon"><Globe2/></span><span>LingoWorld <b>AI</b></span><button className="close-menu" onClick={()=>setMenu(false)} aria-label="Cerrar menú"><X/></button></div>
    <div className="side-caption">TU ESPACIO DE APRENDIZAJE</div>
    <nav>{nav.map(n=><button key={n.id} className={`nav-link ${page===n.id?"active":""}`} onClick={()=>go(n.id)}><n.icon size={19}/>{n.label}{page===n.id&&<i/>}</button>)}</nav>
-   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 7.1.1 RESPONSIVE</small></div>
+   <div className="side-bottom"><div className="world-note"><div>🌎</div><strong>Tu mundo, tus palabras</strong><p>Cada conversación te acerca a tu meta.</p></div><button className="install-button" onClick={install}>＋ Instalar aplicación</button><small>LINGOWORLD AI · FASE 7.2</small></div>
   </aside>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Cerrar menú"/>}
   <main className="main">
@@ -51,18 +53,11 @@ export default function App() {
     <div className="welcome"><div><div className="eyebrow">{greeting.toUpperCase()}</div><h1>¡Hola, {profile.name.trim().split(" ")[0]||"estudiante"}! <em>✦</em></h1><p>Tu próximo paso en {profile.targetLanguage.toLowerCase()} comienza aquí.</p></div><span className="level-badge"><GraduationCap size={16}/> Nivel {profile.level}</span></div>
     <div className="hero"><div className="hero-copy"><div className="hero-kicker"><Sparkles size={14}/> TU AVENTURA COMIENZA</div><h2>Aprende un idioma.<br/><span>Abre un mundo.</span></h2><p>Practica a tu ritmo, gana confianza y convierte cada pequeño paso en progreso real.</p><button className="primary" onClick={()=>go("explore")}>Explorar el mundo <ChevronRight size={17}/></button></div><div className="hero-art"><div className="sun"/><div className="hill back"/><div className="hill front"/><div className="character">🧑‍🚀</div><span className="bubble one">Hello!</span><span className="bubble two">¡Hola!</span></div></div>
     <div className="section-head"><div><h2>Tu resumen</h2><p>Así va tu recorrido de aprendizaje.</p></div><button className="link-button" onClick={()=>go("learning")}>Ver progreso <ChevronRight size={15}/></button></div>
-    <div className="stats"><Stat icon={<Target/>} label="Actividades" value={`${progress.completed}`} detail="completadas" tone="purple"/><Stat icon={<Clock3/>} label="Tiempo de práctica" value={`${progress.minutes} min`} detail="acumulados" tone="blue"/><Stat icon={<Flame/>} label="Racha actual" value={`${progress.streak} día${progress.streak===1?"":"s"}`} detail="sigue avanzando" tone="orange"/></div>
+    <div className="info-banner"><ChartNoAxesColumnIncreasing/><div><b>Consulta tu progreso de aprendizaje</b><p>Revisa las conversaciones registradas, tu vocabulario y la constancia de tu práctica con datos disponibles.</p></div><button className="link-button" onClick={()=>go("learning")}>Ver panel <ChevronRight size={15}/></button></div>
     <div className="section-head below"><div><h2>Continúa aprendiendo</h2><p>Una actividad breve para hoy.</p></div></div>
     <div className="activity"><div className="activity-emoji">☕</div><div className="activity-copy"><small>PRÁCTICA GUIADA · 5 MIN</small><h3>Una visita a la cafetería</h3><p>Aprende a saludar y pedir tu bebida favorita.</p></div><button className="circle-arrow" onClick={()=>go("explore")} aria-label="Explorar actividad"><ChevronRight/></button></div>
    </section>}
-   {page==="learning"&&<section className="content"><div className="eyebrow">TU PROGRESO</div><h1>Mi aprendizaje</h1><p className="intro">Construye un hábito pequeño y constante. Cada sesión cuenta.</p>
-    <div className="learning-grid"><div className="panel"><div className="panel-title"><span className="panel-symbol purple"><Target/></span><h3>Objetivo diario</h3><small>PERSONAL</small></div><div className="goal-number">{Math.min(progress.minutes,profile.dailyGoal)}<span> / {profile.dailyGoal} min</span></div><div className="track"><i style={{width:`${Math.min(100,progress.minutes/profile.dailyGoal*100)}%`}}/></div><p className="hint">{progress.minutes>=profile.dailyGoal?"¡Objetivo alcanzado! Excelente trabajo.":`Te faltan ${profile.dailyGoal-progress.minutes} minutos para alcanzar tu objetivo.`}</p><button className="secondary full" onClick={()=>go("profile")}>Ajustar objetivo</button></div>
-     <div className="panel"><div className="panel-title"><span className="panel-symbol blue"><ChartNoAxesColumnIncreasing/></span><h3>Actividad acumulada</h3></div><div className="big-number">{progress.completed}<span> actividades</span></div><p className="hint">Has dedicado {progress.minutes} minutos a tu aprendizaje.</p><div className="bars">{[30,48,40,72,55,88,65].map((v,i)=><i key={i} style={{height:`${v}%`}}/>)}</div><div className="days"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div></div></div>
-    <div className="section-head below"><div><h2>Actividades disponibles</h2><p>Registra tus prácticas para actualizar tu avance.</p></div></div>
-    <Activity emoji="👋" tag="VOCABULARIO · 5 MIN" title="Saludos y presentaciones" description="Practica cómo presentarte y preguntar el nombre de alguien." onComplete={()=>complete(5)}/>
-    <Activity emoji="☕" tag="SITUACIÓN REAL · 5 MIN" title="En la cafetería" description="Aprende expresiones para pedir algo de manera amable." onComplete={()=>complete(5)}/>
-    <p className="disclaimer">Estas actividades registran progreso de demostración. Ya puedes practicar conversaciones guiadas y probar el tutor IA en Coffee Shop.</p>
-   </section>}
+   {page==="learning"&&<Suspense fallback={<div className="content">Preparando tu panel de aprendizaje…</div>}><LearningDashboard targetLanguage={profile.targetLanguage} dailyGoal={profile.dailyGoal}/></Suspense>}
    {page==="vocabulary"&&<Suspense fallback={<div className="content">Cargando vocabulario…</div>}><VocabularyLab targetLanguage={profile.targetLanguage}/></Suspense>}
    {page==="evidence"&&<Suspense fallback={<div className="content">Cargando evidencias…</div>}><LearningEvidenceLab/></Suspense>}
    {page==="explore"&&<section className="content"><div className="eyebrow">LUGARES PARA PRACTICAR</div><h1>Explora tu mundo</h1><p className="intro">Escenarios cotidianos para aprender expresiones que podrás usar en la vida real.</p><div className="world-grid">
@@ -71,7 +66,7 @@ export default function App() {
    {page==="coffee"&&<section className="content"><button className="back-world" onClick={()=>go("explore")}><ChevronRight size={16}/> Volver a explorar</button><Suspense fallback={<div className="scene-loading">Preparando tu cafetería 3D…</div>}><CoffeeShopScene onStartConversation={()=>go("conversation")}/></Suspense></section>}
    {page==="conversation"&&<section className="content"><Suspense fallback={<div className="scene-loading">Preparando la conversación…</div>}><ConversationPractice profile={profile} onComplete={(minutes=5)=>complete(minutes)} onBack={()=>go("coffee")}/></Suspense></section>}
    {page==="profile"&&<section className="content"><div className="eyebrow">CONFIGURACIÓN PERSONAL</div><h1>Mi perfil</h1><p className="intro">Adapta tu experiencia a tus metas y a tu ritmo.</p><div className="profile-grid">
-    <div className="panel profile-card"><div className="big-avatar">{profile.name.trim().charAt(0).toUpperCase()||"E"}</div><h2>{profile.name}</h2><p>{profile.nativeLanguage} → {profile.targetLanguage}</p><span className="level-badge"><GraduationCap size={15}/> Nivel {profile.level}</span><div className="summary-row"><span>Objetivo diario</span><b>{profile.dailyGoal} minutos</b></div><div className="summary-row"><span>Actividades</span><b>{progress.completed}</b></div></div>
+    <div className="panel profile-card"><div className="big-avatar">{profile.name.trim().charAt(0).toUpperCase()||"E"}</div><h2>{profile.name}</h2><p>{profile.nativeLanguage} → {profile.targetLanguage}</p><span className="level-badge"><GraduationCap size={15}/> Nivel {profile.level}</span><div className="summary-row"><span>Objetivo diario</span><b>{profile.dailyGoal} minutos</b></div><div className="summary-row"><span>Actividades marcadas</span><b>{progress.completed}</b></div></div>
     <div className="panel form-panel"><div className="panel-title"><span className="panel-symbol purple"><UserRound/></span><h3>Datos de aprendizaje</h3></div>
      <label>¿Cómo te llamamos?<input value={profile.name} maxLength={40} onChange={e=>setField("name",e.target.value)} placeholder="Tu nombre"/></label>
      <div className="form-row"><label>Idioma nativo<select value={profile.nativeLanguage} onChange={e=>setField("nativeLanguage",e.target.value)}>{["Español","English","Français","Português","Otro"].map(x=><option key={x}>{x}</option>)}</select></label><label>Quiero aprender<select value={profile.targetLanguage} onChange={e=>setField("targetLanguage",e.target.value)}>{["Inglés","Español","Francés","Portugués","Italiano"].map(x=><option key={x}>{x}</option>)}</select></label></div>
@@ -84,6 +79,4 @@ export default function App() {
   </main>
  </div>;
 }
-function Stat({icon,label,value,detail,tone}:{icon:ReactNode;label:string;value:string;detail:string;tone:string}){return <div className="stat"><span className={`stat-icon ${tone}`}>{icon}</span><div><small>{label}</small><strong>{value}</strong><em>{detail}</em></div></div>}
-function Activity({emoji,tag,title,description,onComplete}:{emoji:string;tag:string;title:string;description:string;onComplete:()=>void}){return <div className="activity"><div className="activity-emoji">{emoji}</div><div className="activity-copy"><small>{tag}</small><h3>{title}</h3><p>{description}</p></div><button className="secondary" onClick={onComplete}><Check size={15}/> Completada</button></div>}
 function World({emoji,title,desc,onClick}:{emoji:string;title:string;desc:string;onClick:()=>void}){const ready=title==="Coffee Shop";return <button className="world-card" onClick={()=>ready?onClick():alert("Este escenario se habilitará en una fase posterior.")}><div>{emoji}</div><small>{ready?"DISPONIBLE · 3D":"PRÓXIMAMENTE"}</small><h3>{title}</h3><p>{desc}</p><b>{ready?"Entrar al escenario":"Ver escenario"} <ChevronRight size={14}/></b></button>}
