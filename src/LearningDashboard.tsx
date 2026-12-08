@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CalendarDays, CheckCircle2, Clock3, Languages, MessageSquareText, RotateCcw, Target } from 'lucide-react';
+import { Award, BookOpen, CalendarDays, CheckCircle2, Clock3, Languages, MessageSquareText, RotateCcw, Target } from 'lucide-react';
 import { readEvidence, type EvidenceCategory, type LearningEvidence } from './learningEvidence';
+import { readAssessmentAttempts } from './assessmentStore';
 
 type VocabularyItem = {
   id: string;
@@ -50,11 +51,13 @@ function getActiveStreak(items: LearningEvidence[]): number {
 export default function LearningDashboard({ targetLanguage, dailyGoal }: { targetLanguage: string; dailyGoal: number }) {
   const [evidence, setEvidence] = useState<LearningEvidence[]>(readEvidence);
   const [vocabulary, setVocabulary] = useState<VocabularyItem[]>(readVocabulary);
+  const [assessments, setAssessments] = useState(readAssessmentAttempts);
 
   useEffect(() => {
     const refresh = () => {
       setEvidence(readEvidence());
       setVocabulary(readVocabulary());
+      setAssessments(readAssessmentAttempts());
     };
     window.addEventListener('focus', refresh);
     window.addEventListener('storage', refresh);
@@ -86,6 +89,7 @@ export default function LearningDashboard({ targetLanguage, dailyGoal }: { targe
   }, [evidence]);
   const maxWeek = Math.max(1, ...week.map(day => day.count));
   const recent = evidence.slice(0, 5);
+  const lastAssessment = assessments[0];
 
   return <section className="content learning-dashboard">
     <div className="eyebrow">TU PROGRESO REAL</div>
@@ -122,6 +126,12 @@ export default function LearningDashboard({ targetLanguage, dailyGoal }: { targe
         <div className="panel-title"><span className="panel-symbol green"><BookOpen/></span><h3>Tu vocabulario</h3></div>
         <div className="vocab-dashboard-stats"><div><b>{vocabulary.length}</b><span>Guardadas</span></div><div><b>{dueWords}</b><span>Pendientes ahora</span></div><div><b>{reviewCount}</b><span>Repasos acumulados</span></div></div>
         <button className="secondary full" onClick={() => window.dispatchEvent(new CustomEvent('lingoworld:navigate', { detail: 'vocabulary' }))}>Ir a Mi vocabulario</button>
+      </section>
+
+      <section className="panel dashboard-panel">
+        <div className="panel-title"><span className="panel-symbol purple"><Award/></span><h3>Evaluación de conocimientos</h3></div>
+        {lastAssessment ? <><div className="streak-highlight"><b>{lastAssessment.score}%</b><span>Última prueba · {lastAssessment.correctCount}/{lastAssessment.total} correctas</span></div><p className="dashboard-note">Resultado orientativo de ejercicios de vocabulario, gramática, oraciones y lectura. No equivale a una certificación de nivel.</p></> : <EmptyState text="Todavía no has realizado la evaluación inicial de conocimientos."/>}
+        <button className="secondary full" onClick={() => window.dispatchEvent(new CustomEvent('lingoworld:navigate', { detail: 'assessment' }))}>{lastAssessment ? 'Repetir evaluación' : 'Comenzar evaluación'}</button>
       </section>
 
       <section className="panel dashboard-panel">

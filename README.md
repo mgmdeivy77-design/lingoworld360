@@ -1,4 +1,4 @@
-# LingoWorld AI — Fase 5
+# LingoWorld AI — Fase 7.3
 
 ## Tutor conversacional con IA
 
@@ -148,7 +148,7 @@ Comprobar al menos 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 768×
 4. En Vercel, revisa que el deployment use el commit nuevo y que el build ejecute `npm run build`. Si falla, revisa el log; la aplicación anterior puede seguir publicada mientras no se complete el deployment nuevo.
 5. Después de publicar, realiza una recarga forzada (Ctrl+F5) o cierra y vuelve a abrir la PWA para que el navegador active la nueva caché.
 
-**Identificador visual esperado:** el pie de la barra lateral debe mostrar `LINGOWORLD AI · FASE 7.1.1 RESPONSIVE` y la pestaña del navegador `LingoWorld AI · 7.1.1`.
+**Identificador visual de aquella entrega:** el pie de la barra lateral y la pestaña del navegador fueron actualizados posteriormente en fases 7.2 y 7.3.
 
 ## Fase 7.2 · Panel de progreso basado en datos reales disponibles
 
@@ -164,3 +164,10 @@ Esta fase actualiza **Mi aprendizaje** para presentar indicadores derivados de l
 **Límites de interpretación:** las categorías son automáticas y orientativas; no diagnostican dificultades ni miden competencia. Una sugerencia de Sarah no equivale necesariamente a un error. El proyecto todavía no registra duración real de sesiones ni dispone de una evaluación validada de comprensión, pronunciación, escritura o conversación. Por eso el panel no inventa minutos, porcentajes de dominio ni puntuaciones de nivel.
 
 Los datos siguen almacenándose localmente en el navegador y dispositivo. Esta fase no incorpora cuentas, sincronización ni base de datos.
+
+
+## Fase 7.3 · Evaluación formativa del idioma
+
+Esta versión incorpora una evaluación inicial de 12 preguntas para inglés, organizada en cuatro áreas: vocabulario, gramática, construcción de oraciones y comprensión lectora. Presenta puntaje general, resultados por área, revisión explicada de respuestas e historial local de hasta 30 intentos.
+
+**Alcance y límites:** es una prueba formativa propia, no estandarizada ni validada como instrumento psicométrico o certificación MCER/CEFR. No mide pronunciación, conversación espontánea ni comprensión auditiva. El resultado describe únicamente el desempeño en los ejercicios incluidos. La evaluación se desactiva si el idioma objetivo del perfil no es inglés, para no presentar ejercicios de un idioma incorrecto. Los intentos se almacenan en el navegador del dispositivo.

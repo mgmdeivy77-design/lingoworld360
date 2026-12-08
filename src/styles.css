@@ -249,3 +249,33 @@ button, input, select, textarea { max-width:100%; }
 .info-banner>div{flex:1;min-width:0}
 .info-banner>.link-button{flex:0 0 auto;align-self:center;white-space:nowrap}
 @media(max-width:600px){.info-banner{align-items:flex-start;flex-wrap:wrap}.info-banner>.link-button{margin-left:34px}}
+
+/* Fase 7.3 · evaluación formativa */
+.assessment-page{animation:fadeUp .25s ease;min-width:0}
+.assessment-intro{display:flex;gap:16px;align-items:flex-start;padding:20px;margin:20px 0 13px}
+.assessment-intro-icon,.assessment-result-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#f0efff;color:#675dc6;display:grid;place-items:center}
+.assessment-intro h3,.assessment-history h3{margin:0 0 7px;font:800 15px Manrope;color:#34433b}
+.assessment-intro p{font-size:11px;line-height:1.6;color:#78847d;margin:0}
+.assessment-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.assessment-tags span{font-size:9px;font-weight:800;color:#655bbd;background:#f3f1ff;border-radius:20px;padding:6px 9px}
+.assessment-caution{background:#fff9ed;border:1px solid #f2e7cf;border-radius:11px;padding:13px 15px;margin:0 0 16px}
+.assessment-caution b{font-size:11px;color:#876b37}
+.assessment-caution p{font-size:10px;line-height:1.55;color:#8c7957;margin:5px 0 0}
+.assessment-last{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:14px 16px;margin:14px 0}
+.assessment-last>div{display:flex;align-items:center;gap:10px;min-width:0}
+.assessment-last>div>div{display:grid;gap:3px}.assessment-last>div b{font-size:11px}.assessment-last small,.assessment-last>span{font-size:9px;color:#89938d}
+.assessment-last>strong{font:800 22px Manrope;color:#6258c8}.assessment-last>span{grid-column:1/-1}
+.assessment-start{display:inline-flex;align-items:center;gap:9px;margin:8px 0 18px}
+.assessment-history{padding:17px;margin-top:4px}.assessment-history-row{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:10px 0;border-top:1px solid #eff1ef;font-size:10px;color:#7d8982}.assessment-history-row b{font:800 13px Manrope;color:#6258c8}.assessment-history-row small{font-size:9px}
+.assessment-question-panel{padding:clamp(17px,3vw,28px);margin-top:20px}
+.assessment-progress-head{display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:800;color:#7e8983}
+.assessment-progress,.assessment-skill-track{height:7px;background:#f0eff7;border-radius:20px;overflow:hidden}
+.assessment-progress{margin:9px 0 23px}.assessment-progress i,.assessment-skill-track i{display:block;height:100%;background:linear-gradient(90deg,#9389e6,#6258c8);border-radius:20px;transition:width .2s ease}
+.assessment-skill-label{display:inline-block;padding:6px 10px;border-radius:20px;background:#f1efff;color:#665dc1;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.assessment-question-panel h2{font:800 clamp(18px,2.5vw,23px) Manrope;color:#34433b;line-height:1.4;margin:16px 0 20px}
+.assessment-passage{background:#f7f8fb;border-left:3px solid #8a80d8;padding:13px 15px;margin:16px 0 4px;border-radius:0 9px 9px 0;font-size:12px;line-height:1.7;color:#56645c}
+.assessment-options{display:grid;gap:9px}.assessment-options button{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 14px;border:1px solid #e6e9ed;border-radius:10px;background:#fff;color:#48564e;font:600 12px Manrope;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}.assessment-options button>span{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#f2f3f6;color:#77827b;font-size:10px;font-weight:900}.assessment-options button.selected{border-color:#8177d4;background:#f7f6ff;color:#5148a7}.assessment-options button.selected>span{background:#6c62c5;color:white}
+.assessment-controls{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.assessment-controls button{display:inline-flex;align-items:center;gap:7px}.assessment-controls button:disabled{opacity:.45;cursor:not-allowed}
+.assessment-hint{font-size:9px;color:#929b95;margin:12px 0 0;line-height:1.5}
+.assessment-result{padding:clamp(18px,3vw,28px);margin-top:20px;text-align:center}.assessment-result-icon{margin:0 auto 12px}.assessment-result .eyebrow{margin-bottom:6px}.assessment-score{font:900 54px Manrope;letter-spacing:-2px;color:#6258c8;line-height:1.1}.assessment-score small{font-size:22px}.assessment-result h2{font:800 19px Manrope;color:#34433b;margin:8px 0}.assessment-result>p{font-size:11px;color:#78847d;line-height:1.6}.assessment-skill-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;text-align:left;margin:22px 0}.assessment-skill-results>div>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#657169;margin-bottom:7px}.assessment-skill-results b{color:#6258c8}.assessment-skill-track{height:6px}.assessment-result-note{background:#f7f8fb;border-radius:9px;padding:11px 13px;text-align:left!important;font-size:10px!important}.assessment-result-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.assessment-result-actions button{display:inline-flex;align-items:center;gap:7px}.assessment-review{display:grid;gap:10px;margin-top:14px}.assessment-review-item{padding:14px 16px}.assessment-review-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.assessment-review-head b{font-size:11px;line-height:1.5;color:#39473f}.assessment-review-head span{font-size:9px;font-weight:900;white-space:nowrap}.assessment-review-head .correct{color:#4f9369}.assessment-review-head .incorrect{color:#b66b62}.assessment-review-item p{font-size:10px;color:#758179;margin:9px 0}.assessment-review-item small{font-size:10px;line-height:1.5;color:#7d8982}.assessment-back{display:block;margin:14px auto;border:0;background:transparent;color:#675dc6;font-weight:800;font-size:10px;cursor:pointer}
+@media(max-width:650px){.assessment-intro{padding:15px;gap:11px}.assessment-intro-icon{width:39px;height:39px;flex-basis:39px}.assessment-skill-results{grid-template-columns:minmax(0,1fr)}.assessment-controls button{font-size:10px;padding:10px}.assessment-history-row{gap:8px}.assessment-review-head{flex-direction:column;gap:5px}}
